@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Task Tracker</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Student Task Tracker</h1>
+
+    <!-- Add Task -->
+
+    <h2>Add New Task</h2>
+
+    <form action="/add" method="POST">
+
+        <input type="text"
+               name="title"
+               placeholder="Enter task name"
+               required>
+
+        <select name="priority">
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+        </select>
+
+        <input type="date" name="due_date" required>
+
+        <button type="submit">Add Task</button>
+
+    </form>
+
+
+    <!-- Search Task -->
+
+    <h2>Search Tasks</h2>
+
+    <form action="/" method="GET">
+
+        <input type="text"
+               name="search"
+               placeholder="Search task"
+               value="{{ search }}">
+
+        <button type="submit">Search</button>
+
+    </form>
+
+
+    <!-- Display Tasks -->
+
+    <h2>My Tasks</h2>
+
+    <table>
+
+        <tr>
+            <th>Task</th>
+            <th>Priority</th>
+            <th>Due Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for task in tasks %}
+
+        <tr>
+
+            <td>{{ task[1] }}</td>
+
+            <td>{{ task[2] }}</td>
+
+            <td>{{ task[3] }}</td>
+
+            <td>
+                {% if task[4] == 1 %}
+                    Completed
+                {% else %}
+                    Pending
+                {% endif %}
+            </td>
+
+            <td>
+
+                {% if task[4] == 0 %}
+                <a href="/complete/{{ task[0] }}">
+                    <button>Complete</button>
+                </a>
+                {% endif %}
+
+                <a href="/delete/{{ task[0] }}">
+                    <button class="delete">Delete</button>
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+</body>
+</html>
